@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { addSkill, listSkills } from '../controllers/skill.controller';
+import { authenticate } from '../middleware/auth.middleware';
+import { authorize } from '../middleware/role.middleware';
+import { validate } from '../validators/validate.middleware';
+import { skillSchema } from '../validators/skill.validator';
+const router = Router();
+router.get('/', listSkills);
+router.post('/', authenticate, authorize('ADMIN'), validate(skillSchema), addSkill);
+export default router;
